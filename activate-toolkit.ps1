@@ -7,7 +7,7 @@ $DriveRoots = @([System.IO.Path]::GetPathRoot($RepoRoot)) + (
 ) | Select-Object -Unique
 
 $ActivePaths = @()
-$ToolRelPaths = @('_TOOLS\media', '_TOOLS\audio', '_TOOLS\dsp\bin', '_TOOLS\dsp', '_ENGINES\llama.cpp', '_ENGINES\llama-swap')
+$ToolRelPaths = @('_TOOLS\media', '_TOOLS\audio', '_TOOLS\dsp\bin', '_TOOLS\dsp','_TOOLS\dsp\bin\pluginval', '_ENGINES\llama.cpp', '_ENGINES\llama-swap')
 
 foreach ($root in $DriveRoots) {
     foreach ($rel in $ToolRelPaths) {

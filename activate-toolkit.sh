@@ -8,7 +8,7 @@ done
 
 ACTIVE_PATHS=()
 for root in "${ROOTS[@]}"; do
-    for rel in "_TOOLS/media" "_TOOLS/audio" "_TOOLS/dsp/bin" "_TOOLS/dsp" "_ENGINES/llama.cpp" "_ENGINES/llama-swap"; do
+    for rel in "_TOOLS/media" "_TOOLS/audio" "_TOOLS/dsp/bin" "_TOOLS/dsp" "_TOOLS/dsp/bin/pluginval" "_ENGINES/llama.cpp" "_ENGINES/llama-swap"; do
         cand="$root/$rel"
         if [ -d "$cand" ]; then
             case ":$PATH:" in *":$cand:"*) ;; *) export PATH="$cand:$PATH" ;; esac
