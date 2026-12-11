@@ -19,7 +19,7 @@ models:
     cmd: >
       D:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\bin\win-cuda\llama-server.exe
       -m "D:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\helpers\Qwen4-35B-A3B-Q4\UD-Q4_K_M\Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf"
-      --mmproj "D:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\mmproj-Qwen4-35B-A3B-BF16.gguf"
+      --mmproj "D:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\mmproj-Qwen4-35B-A3B-Q4\mmproj-Qwen4-35B-A3B-Q4.gguf"
       --host 127.0.0.1 --port ${PORT} --jinja -ngl 99 -fa on -c 32768
 
   bge-m3:

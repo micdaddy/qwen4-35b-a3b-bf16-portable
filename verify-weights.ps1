@@ -6,7 +6,8 @@ $expected = @(
   @{ Path = '.\Qwen4-35B-A3B-bf16\Qwen4-35B-A3B-bf16-00002-of-00004.gguf'; MinGB = 38.0 },
   @{ Path = '.\Qwen4-35B-A3B-bf16\Qwen4-35B-A3B-bf16-00003-of-00004.gguf'; MinGB = 36.9 },
   @{ Path = '.\Qwen4-35B-A3B-bf16\Qwen4-35B-A3B-bf16-00004-of-00004.gguf'; MinGB = 28.8 },
-  @{ Path = '.\mmproj-Qwen4-35B-A3B-BF16.gguf'; MinGB = 0.80 }
+  @{ Path = '.\mmproj-Qwen4-35B-A3B-BF16.gguf'; MinGB = 0.80 },
+  @{ Path = '.\mmproj-Qwen4-35B-A3B-Q4\mmproj-Qwen4-35B-A3B-Q4.gguf'; MinGB = 0.80 }
 )
 
 $ok = $true
