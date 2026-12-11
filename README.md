@@ -22,3 +22,8 @@ git clone ./bin/local_sdk.bundle ./local_sdk
 pip install -e ./local_sdk
 ```
 
+
+## macOS & WebDev Toolkit
+- `run-qwen4-bf16-macos.command` — Double-clickable Apple Silicon Metal launcher
+- `webdev/preview_server.py` — Local live preview server on port `8090`
+- `webdev/generate.py` — CLI generator that writes HTML/CSS/JS apps into `webdev/workspace/`
