@@ -1,14 +1,12 @@
 ﻿# Qwen4-35B-A3B-BF16 Portable Bundle
 
-Portable launchers and setup scripts for running full-precision **Qwen4-35B-A3B (BF16)** with vision (`mmproj`) via `llama.cpp`.
+Portable scripts and configs for running full-precision **Qwen4-35B-A3B (BF16)** with vision (`mmproj`) via `llama.cpp` or `llama-swap`.
 
 ## Contents
-- `run-qwen4-bf16.bat` — Windows relative-path launcher (`llama-server.exe`)
-- `run-qwen4-bf16.sh` — Linux/macOS relative-path launcher (`llama-server`)
+- `run-qwen4-bf16.bat` / `run-qwen4-bf16.sh` — Relative-path `llama-server` launchers
+- `verify-weights.ps1` / `verify-weights.sh` — Disk integrity checks for the 4 shards and `mmproj`
+- `llama-swap.yaml` — Multi-model proxy template (`qwen4-bf16` and `qwen4-bf16-vision`)
 
-## Fetching Weights (Not Tracked in Git)
-Place the BF16 shards inside `./Qwen4-35B-A3B-bf16/` and the vision projector in the root folder:
-
-```bash
-hf download ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF mmproj-Qwen4-35B-A3B-BF16.gguf --local-dir .
-```
+## Quick Start
+1. Run `.\verify-weights.ps1` (Windows) or `bash ./verify-weights.sh` (Linux/macOS) to confirm all ~114 GB of weights exist.
+2. Launch `.\run-qwen4-bf16.bat` or `./run-qwen4-bf16.sh`, or import `llama-swap.yaml`.
