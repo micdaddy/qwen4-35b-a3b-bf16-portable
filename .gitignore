@@ -1,4 +1,7 @@
 ﻿*.gguf
 *.bin
 *.safetensors
+*.zip
+*.tar.gz
 .cache/
+bin/
