@@ -19,7 +19,7 @@ Portable scripts, configs, and verification tools for running full-precision **Q
 ## Offline `local_sdk` Restore (From `.\bin\local_sdk.bundle`)
 ```bash
 git clone ./bin/local_sdk.bundle ./local_sdk
-pip install -e ./local_sdk
+pip install --no-index --find-links ./bin/pip-cache -e ./local_sdk
 ```
 
 
