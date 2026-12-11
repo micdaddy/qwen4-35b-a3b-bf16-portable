@@ -1,0 +1,1 @@
+﻿Respond strictly with valid JSON matching the requested schema. Do not wrap output in markdown fences or include conversational prose.

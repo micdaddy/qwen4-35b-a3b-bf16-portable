@@ -1,12 +1,23 @@
 ﻿# Qwen4-35B-A3B-BF16 Portable Bundle
 
-Portable scripts and configs for running full-precision **Qwen4-35B-A3B (BF16)** with vision (`mmproj`) via `llama.cpp` or `llama-swap`.
+Portable scripts, configs, and verification tools for running full-precision **Qwen4-35B-A3B (BF16)** with vision (`mmproj`) via `llama.cpp` or `llama-swap`.
 
 ## Contents
-- `run-qwen4-bf16.bat` / `run-qwen4-bf16.sh` — Relative-path `llama-server` launchers
-- `verify-weights.ps1` / `verify-weights.sh` — Disk integrity checks for the 4 shards and `mmproj`
+- `run-qwen4-bf16.bat` / `.sh` — Full GPU offload launcher (`-ngl 99`)
+- `run-qwen4-bf16-multi-gpu.bat` / `.sh` — Layer-split launcher (`--split-mode layer`) for multi-GPU rigs
+- `run-qwen4-bf16-hybrid.bat` / `.sh` — Hybrid VRAM + system RAM launcher (`--cpu-moe`)
+- `verify-weights.ps1` / `.sh` — Disk integrity checks for the 4 shards and `mmproj`
+- `smoke-bench.ps1` — Live server health, `tok/s` benchmark, and `mmproj` vision test
 - `llama-swap.yaml` — Multi-model proxy template (`qwen4-bf16` and `qwen4-bf16-vision`)
+- `presets/` — System prompt templates (`agentic-coder.txt`, `json-strict.txt`)
 
 ## Quick Start
 1. Run `.\verify-weights.ps1` (Windows) or `bash ./verify-weights.sh` (Linux/macOS) to confirm all ~114 GB of weights exist.
-2. Launch `.\run-qwen4-bf16.bat` or `./run-qwen4-bf16.sh`, or import `llama-swap.yaml`.
+2. Launch the script matching your target hardware (`run-qwen4-bf16`, `-multi-gpu`, or `-hybrid`).
+3. Run `.\smoke-bench.ps1` to verify server health, prompt/generation speed, and vision input.
+
+## Offline `local_sdk` Restore (From `.\bin\local_sdk.bundle`)
+```bash
+git clone ./bin/local_sdk.bundle ./local_sdk
+pip install -e ./local_sdk
+```
