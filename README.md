@@ -7,7 +7,7 @@ Portable scripts, configs, and verification tools for running full-precision **Q
 - `run-qwen4-bf16-multi-gpu.bat` / `.sh` — Layer-split launcher (`--split-mode layer`) for multi-GPU rigs
 - `run-qwen4-bf16-hybrid.bat` / `.sh` — Hybrid VRAM + system RAM launcher (`--cpu-moe`)
 - `verify-weights.ps1` / `.sh` — Disk integrity checks for the 4 shards and `mmproj`
-- `smoke-bench.ps1` — Live server health, `tok/s` benchmark, and `mmproj` vision test
+- `smoke-bench.ps1` / `.sh` — Live server health, `tok/s` benchmark, and `mmproj` vision test
 - `llama-swap.yaml` — Multi-model proxy template (`qwen4-bf16` and `qwen4-bf16-vision`)
 - `presets/` — System prompt templates (`agentic-coder.txt`, `json-strict.txt`)
 
@@ -21,3 +21,4 @@ Portable scripts, configs, and verification tools for running full-precision **Q
 git clone ./bin/local_sdk.bundle ./local_sdk
 pip install -e ./local_sdk
 ```
+
