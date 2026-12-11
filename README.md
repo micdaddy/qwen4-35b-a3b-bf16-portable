@@ -27,3 +27,14 @@ pip install -e ./local_sdk
 - `run-qwen4-bf16-macos.command` — Double-clickable Apple Silicon Metal launcher
 - `webdev/preview_server.py` — Local live preview server on port `8090`
 - `webdev/generate.py` — CLI generator that writes HTML/CSS/JS apps into `webdev/workspace/`
+
+## Portable WebDev Runtimes & Offline Cache (`.\bin\`)
+
+Activate portable **Node.js**, **Biome**, **PocketBase**, and offline **npm / Playwright Chromium** caches in any shell:
+
+- **Windows (PowerShell):** `. .\use-webdev-tools.ps1`
+- **Linux / macOS:** `source ./use-webdev-tools.sh`
+
+### Offline Install & Visual Verification
+- Install cached full-stack packages air-gapped: `npm install --offline next react react-dom tailwindcss @tailwindcss/postcss postcss lucide-react clsx tailwind-merge pocketbase playwright`
+- Capture local UI screenshots via Playwright (`.\bin\ms-playwright`) and pass them to `qwen4-bf16-vision` (`mmproj`) for automated visual review.

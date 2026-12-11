@@ -13,5 +13,6 @@ NEW_PATH="$TOOLS_DIR"
 
 export PATH="$NEW_PATH:$PATH"
 export npm_config_cache="$ROOT_DIR/bin/npm-cache"
+export PLAYWRIGHT_BROWSERS_PATH="$ROOT_DIR/bin/ms-playwright"
 
-echo "[OK] Portable WebDev tools active on PATH (Node, Biome, PocketBase)"
+echo "[OK] Portable WebDev tools active on PATH (Node, Biome, PocketBase, Playwright)"

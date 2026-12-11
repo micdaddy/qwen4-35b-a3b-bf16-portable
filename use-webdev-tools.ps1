@@ -9,4 +9,5 @@ if (Test-Path $pbDir) { $paths += $pbDir }
 
 $env:PATH = ($paths -join ';') + ';' + $env:PATH
 $env:npm_config_cache = Join-Path $root 'bin\npm-cache'
-Write-Host "[OK] Portable WebDev tools active on PATH (Node, Biome, PocketBase)" -ForegroundColor Green
+$env:PLAYWRIGHT_BROWSERS_PATH = Join-Path $root 'bin\ms-playwright'
+Write-Host "[OK] Portable WebDev tools active on PATH (Node, Biome, PocketBase, Playwright)" -ForegroundColor Green
