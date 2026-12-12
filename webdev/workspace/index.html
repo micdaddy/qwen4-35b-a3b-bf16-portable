@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- workspace/index.html - Local AI Workstation Hub -->
+<!-- ~80 lines, hero header, 3 model cards, playground, no external CDNs -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local AI Workstation Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <h1>Local AI Workstation Hub</h1>
+      <p>
+        Explore cutting-edge local AI models with a sleek, responsive interface.
+        Select a model from below and try the interactive playground.
+      </p>
+    </header>
+
+    <!-- Model Cards (3-column grid, collapses to 1 on mobile) -->
+    <section class="models-grid">
+      <article class="model-card" data-model-id="qwen3.5-9b">
+        <h3>Qwen3.5-9B</h3>
+        <p>Fast 9B parameter model for quick responses and efficient local inference.</p>
+        <span class="badge">Fast & Lightweight</span>
+      </article>
+
+      <article class="model-card" data-model-id="gemma-4-e4b">
+        <h3>Gemma-4-E4B</h3>
+        <p>4B parameter model optimized for efficiency and rapid prototyping.</p>
+        <span class="badge">Efficient</span>
+      </article>
+
+      <article class="model-card" data-model-id="qwen4-35b">
+        <h3>Qwen4-35B</h3>
+        <p>Powerful 35B model for complex reasoning tasks and deep analysis.</p>
+        <span class="badge">Advanced</span>
+      </article>
+    </section>
+
+    <!-- Playground Section -->
+    <section class="playground">
+      <h2>Interactive Playground</h2>
+      <textarea
+        class="prompt-input"
+        id="promptInput"
+        placeholder="Enter your prompt here... (Click a model card above to select one)"
+        rows="4"
+      ></textarea>
+      <button class="submit-btn" id="submitBtn">Run Simulation</button>
+      <div class="output-area" id="outputArea"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
