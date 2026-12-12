@@ -1,4 +1,4 @@
-﻿import json, pathlib, re, sys, urllib.request
+import json, os, pathlib, re, sys, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent
 PRESET = ROOT.parent / "presets" / "webdev-architect.txt"
@@ -9,6 +9,7 @@ prompt = " ".join(sys.argv[1:]).strip() or input("Describe the web app to build:
 sys_msg = PRESET.read_text(encoding="utf-8").strip() if PRESET.exists() else "You are a full-stack web architect."
 
 payload = json.dumps({
+    "model": os.environ.get("WEBDEV_MODEL", "Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q4_K_M"),
     "messages": [
         {"role": "system", "content": sys_msg},
         {"role": "user", "content": f"Build a complete single-file HTML/CSS/JS web app for: {prompt}\nOutput only the full HTML document inside ```html fences."}
