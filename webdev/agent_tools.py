@@ -1,4 +1,4 @@
-﻿"""Reusable WebDev tool bindings (Biome lint + Playwright/Brave screenshot) for local_sdk."""
+"""Reusable WebDev tool bindings (Biome lint + Playwright/Brave screenshot) for local_sdk."""
 
 from __future__ import annotations
 
@@ -86,9 +86,25 @@ def webdev_screenshot(
         return {"ok": True, "raw": proc.stdout.strip()}
 
 
+def webdev_visual_critique(url: str, focus: str = "", viewport: str = "both") -> str:
+    """Screenshot a URL via Playwright and run Gemma-4 visual critique."""
+    import importlib.util
+
+    vc = Path.home() / ".local_sdk" / "visual_critique.py"
+    if not vc.is_file():
+        return json.dumps({"ok": False, "error": "visual_critique.py not found in ~/.local_sdk"})
+    spec = importlib.util.spec_from_file_location("_vc", vc)
+    if spec is None or spec.loader is None:
+        return json.dumps({"ok": False, "error": "could not load visual_critique.py"})
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.build_visual_critique_tool()(url=url, focus=focus, viewport=viewport)
+
+
 def register_webdev_tools(registry: Any) -> Any:
-    """Register webdev_lint and webdev_screenshot onto a local_sdk ToolRegistry."""
+    """Register webdev_lint, webdev_screenshot, and webdev_visual_critique."""
     if hasattr(registry, "register"):
         registry.register(webdev_lint)
         registry.register(webdev_screenshot)
+        registry.register(webdev_visual_critique)
     return registry
