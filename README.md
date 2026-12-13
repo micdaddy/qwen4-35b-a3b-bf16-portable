@@ -3,13 +3,13 @@
 Portable scripts, configs, and verification tools for running full-precision **Qwen4-35B-A3B (BF16)** with vision (`mmproj`) via `llama.cpp` or `llama-swap`.
 
 ## Contents
-- `run-qwen4-bf16.bat` / `.sh` — Full GPU offload launcher (`-ngl 99`)
-- `run-qwen4-bf16-multi-gpu.bat` / `.sh` — Layer-split launcher (`--split-mode layer`) for multi-GPU rigs
-- `run-qwen4-bf16-hybrid.bat` / `.sh` — Hybrid VRAM + system RAM launcher (`--cpu-moe`)
-- `verify-weights.ps1` / `.sh` — Disk integrity checks for the 4 shards and `mmproj`
-- `smoke-bench.ps1` / `.sh` — Live server health, `tok/s` benchmark, and `mmproj` vision test
-- `llama-swap.yaml` — Multi-model proxy template (`qwen4-bf16` and `qwen4-bf16-vision`)
-- `presets/` — System prompt templates (`agentic-coder.txt`, `json-strict.txt`)
+- `run-qwen4-bf16.bat` / `.sh` â€” Full GPU offload launcher (`-ngl 99`)
+- `run-qwen4-bf16-multi-gpu.bat` / `.sh` â€” Layer-split launcher (`--split-mode layer`) for multi-GPU rigs
+- `run-qwen4-bf16-hybrid.bat` / `.sh` â€” Hybrid VRAM + system RAM launcher (`--cpu-moe`)
+- `verify-weights.ps1` / `.sh` â€” Disk integrity checks for the 4 shards and `mmproj`
+- `smoke-bench.ps1` / `.sh` â€” Live server health, `tok/s` benchmark, and `mmproj` vision test
+- `llama-swap.yaml` â€” Multi-model proxy template (`qwen4-bf16` and `qwen4-bf16-vision`)
+- `presets/` â€” System prompt templates (`agentic-coder.txt`, `json-strict.txt`)
 
 ## Quick Start
 1. Run `.\verify-weights.ps1` (Windows) or `bash ./verify-weights.sh` (Linux/macOS) to confirm all ~114 GB of weights exist.
@@ -24,9 +24,9 @@ pip install --no-index --find-links ./bin/pip-cache -e ./local_sdk
 
 
 ## macOS & WebDev Toolkit
-- `run-qwen4-bf16-macos.command` — Double-clickable Apple Silicon Metal launcher
-- `webdev/preview_server.py` — Local live preview server on port `8090`
-- `webdev/generate.py` — CLI generator that writes HTML/CSS/JS apps into `webdev/workspace/`
+- `run-qwen4-bf16-macos.command` â€” Double-clickable Apple Silicon Metal launcher
+- `webdev/preview_server.py` â€” Local live preview server on port `8090`
+- `webdev/generate.py` â€” CLI generator that writes HTML/CSS/JS apps into `webdev/workspace/`
 
 ## Portable WebDev Runtimes & Offline Cache (`.\bin\`)
 
