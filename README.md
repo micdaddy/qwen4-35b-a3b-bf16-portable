@@ -16,7 +16,7 @@ Portable scripts, configs, and verification tools for running full-precision **Q
 2. Launch the script matching your target hardware (`run-qwen4-bf16`, `-multi-gpu`, or `-hybrid`).
 3. Run `.\smoke-bench.ps1` to verify server health, prompt/generation speed, and vision input.
 
-## Offline `local_sdk` Restore (From `.\bin\local_sdk.bundle`)
+## Offline `local_sdk` Restore (From `.\bin\local_sdk.bundle` ? synced to `fb7efcd`)
 ```bash
 git clone ./bin/local_sdk.bundle ./local_sdk
 pip install --no-index --find-links ./bin/pip-cache -e ./local_sdk
