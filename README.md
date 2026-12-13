@@ -1,4 +1,4 @@
-﻿# Qwen4-35B-A3B-BF16 Portable Bundle
+# Qwen4-35B-A3B-BF16 Portable Bundle
 
 Portable scripts, configs, and verification tools for running full-precision **Qwen4-35B-A3B (BF16)** with vision (`mmproj`) via `llama.cpp` or `llama-swap`.
 
