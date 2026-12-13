@@ -1,35 +1,47 @@
-﻿# Portable multi-model llama-swap config (replace D:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF if drive letter changes)
+# Portable multi-model llama-swap config (collision-free GGUF stem IDs)
 models:
-  qwen4-bf16:
-    aliases: [qwen4-full]
+  "Qwen4-35B-A3B-bf16":
+    aliases: [qwen4-bf16, qwen4-full, qwen4-bf16-vision]
     cmd: >
-      D:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\bin\win-cuda\llama-server.exe
-      -m "D:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\Qwen4-35B-A3B-bf16\Qwen4-35B-A3B-bf16-00001-of-00004.gguf"
-      --host 127.0.0.1 --port ${PORT} --jinja -ngl 99 -fa on -c 65536
+      E:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\bin\win-cuda\llama-server.exe
+      -m "E:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\Qwen4-35B-A3B-bf16\Qwen4-35B-A3B-bf16-00001-of-00004.gguf"
+      --mmproj "E:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\mmproj-Qwen4-35B-A3B-BF16.gguf"
+      --host 127.0.0.1 --port ${PORT} --jinja -ngl 99 -fa on -c 65536 -ctk q8_0 -ctv q8_0 --reasoning off
 
-  qwen4-bf16-vision:
+  "Qwen4-35B-A3B-bf16-think":
+    aliases: [qwen4-bf16-think, qwen4-full-think]
     cmd: >
-      D:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\bin\win-cuda\llama-server.exe
-      -m "D:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\Qwen4-35B-A3B-bf16\Qwen4-35B-A3B-bf16-00001-of-00004.gguf"
-      --mmproj "D:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\mmproj-Qwen4-35B-A3B-BF16.gguf"
-      --host 127.0.0.1 --port ${PORT} --jinja -ngl 99 -fa on -c 65536
+      E:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\bin\win-cuda\llama-server.exe
+      -m "E:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\Qwen4-35B-A3B-bf16\Qwen4-35B-A3B-bf16-00001-of-00004.gguf"
+      --mmproj "E:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\mmproj-Qwen4-35B-A3B-BF16.gguf"
+      --host 127.0.0.1 --port ${PORT} --jinja -ngl 99 -fa on -c 65536 -ctk q8_0 -ctv q8_0 --reasoning on --reasoning-budget 1024
 
-  qwen4-q4:
-    aliases: [qwen4-fast]
+  "Qwen4-35B-A3B-UD-Q4_K_M":
+    aliases: [qwen4-q4, qwen4-fast, qwen4]
     cmd: >
-      D:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\bin\win-cuda\llama-server.exe
-      -m "D:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\helpers\Qwen4-35B-A3B-Q4\UD-Q4_K_M\Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf"
-      --mmproj "D:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\mmproj-Qwen4-35B-A3B-Q4\mmproj-Qwen4-35B-A3B-Q4.gguf"
-      --host 127.0.0.1 --port ${PORT} --jinja -ngl 99 -fa on -c 32768
+      E:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\bin\win-cuda\llama-server.exe
+      -m "E:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\helpers\Qwen4-35B-A3B-Q4\UD-Q4_K_M\Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf"
+      --mmproj "E:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\mmproj-Qwen4-35B-A3B-Q4\mmproj-Qwen4-35B-A3B-Q4.gguf"
+      --host 127.0.0.1 --port ${PORT} --jinja -ngl 99 -fa on -c 65536 -ctk q8_0 -ctv q4_0 --reasoning off
 
-  bge-m3:
+  "Qwen4-35B-A3B-UD-Q4_K_M-think":
+    aliases: [qwen4-q4-think, qwen4-think]
     cmd: >
-      D:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\bin\win-cuda\llama-server.exe
-      -m "D:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\helpers\rag\bge-m3-q8_0.gguf"
-      --host 127.0.0.1 --port ${PORT} --embeddings -ngl 99
+      E:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\bin\win-cuda\llama-server.exe
+      -m "E:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\helpers\Qwen4-35B-A3B-Q4\UD-Q4_K_M\Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf"
+      --mmproj "E:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\mmproj-Qwen4-35B-A3B-Q4\mmproj-Qwen4-35B-A3B-Q4.gguf"
+      --host 127.0.0.1 --port ${PORT} --jinja -ngl 99 -fa on -c 65536 -ctk q8_0 -ctv q4_0 --reasoning on --reasoning-budget 1024
 
-  bge-reranker:
+  "bge-m3-q8_0":
+    aliases: [bge-m3]
     cmd: >
-      D:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\bin\win-cuda\llama-server.exe
-      -m "D:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\helpers\rag\bge-reranker-v2-m3-Q8_0.gguf"
-      --host 127.0.0.1 --port ${PORT} --reranking -ngl 99
+      E:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\bin\win-cuda\llama-server.exe
+      -m "E:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\helpers\rag\bge-m3-q8_0.gguf"
+      --host 127.0.0.1 --port ${PORT} --jinja -ngl 99 --embedding -c 8192
+
+  "bge-reranker-v2-m3-Q8_0":
+    aliases: [bge-reranker]
+    cmd: >
+      E:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\bin\win-cuda\llama-server.exe
+      -m "E:\_MODELS\llm\Qwen4-35B-A3B-BF16-GGUF\helpers\rag\bge-reranker-v2-m3-Q8_0.gguf"
+      --host 127.0.0.1 --port ${PORT} --jinja -ngl 99 --embedding -c 8192

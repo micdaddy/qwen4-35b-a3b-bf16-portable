@@ -1,0 +1,95 @@
+[
+    {
+        "reasoning":  false,
+        "name":  "Qwen4-35B-A3B-UD-Q4_K_M",
+        "aliases":  [
+                        "qwen4",
+                        "qwen-4",
+                        "qwen4-q4",
+                        "qwen4-fast"
+                    ],
+        "tags":  [
+                     "chat",
+                     "general",
+                     "code"
+                 ],
+        "supports_tools":  true
+    },
+    {
+        "reasoning":  true,
+        "name":  "Qwen4-35B-A3B-UD-Q4_K_M-think",
+        "aliases":  [
+                        "qwen4-think",
+                        "qwen-4-think",
+                        "qwen4-q4-think"
+                    ],
+        "tags":  [
+                     "chat",
+                     "reasoning",
+                     "code"
+                 ],
+        "supports_tools":  true
+    },
+    {
+        "reasoning":  false,
+        "name":  "Qwen4-35B-A3B-bf16",
+        "aliases":  [
+                        "qwen4-bf16",
+                        "qwen4-full",
+                        "qwen-4-full",
+                        "qwen4-bf16-vision"
+                    ],
+        "tags":  [
+                     "chat",
+                     "general",
+                     "heavy",
+                     "vision"
+                 ],
+        "supports_tools":  true
+    },
+    {
+        "reasoning":  true,
+        "name":  "Qwen4-35B-A3B-bf16-think",
+        "aliases":  [
+                        "qwen4-bf16-think",
+                        "qwen4-full-think"
+                    ],
+        "tags":  [
+                     "chat",
+                     "reasoning",
+                     "heavy"
+                 ],
+        "supports_tools":  true
+    },
+    {
+        "reasoning":  false,
+        "name":  "Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q4_K_M",
+        "aliases":  [
+                        "qwen3.5-9b",
+                        "qwen3.5",
+                        "fast-local"
+                    ],
+        "tags":  [
+                     "chat",
+                     "fast",
+                     "small",
+                     "code"
+                 ],
+        "supports_tools":  true
+    },
+    {
+        "reasoning":  false,
+        "name":  "Gemma-4-E4B-Uncensored-HauhauCS-Aggressive-Q4_K_P",
+        "aliases":  [
+                        "gemma4",
+                        "gemma-4",
+                        "vision"
+                    ],
+        "tags":  [
+                     "chat",
+                     "fast",
+                     "vision"
+                 ],
+        "supports_tools":  true
+    }
+]
